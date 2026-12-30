@@ -14,12 +14,16 @@ This project is a React web application for searching and viewing vegetarian rec
 - Navigate between different pages using React Router.
 - Display carousel images of vegetarian recipes on the home page.
 
+## Live demo 🌐
+
+https://veggie-palate.netlify.app/
+
 ## Installation 🧑‍🔧
 
 1. Clone the repository to your local machine:
 
    ```bash
-   git clone https://github.com/your-username/your-repository.git
+   git clone https://github.com/Atlashish/VegetarianWebsiteReact.git
    ```
 
 2. Create an .env file in the root directory and add your Spoonacular API key:
@@ -31,7 +35,7 @@ This project is a React web application for searching and viewing vegetarian rec
 3. Install dependencies:
 
    ```bash
-   cd your-repository
+   cd VegetarianWebsiteReact
    npm install
    ```
 

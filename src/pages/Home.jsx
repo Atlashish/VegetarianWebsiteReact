@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import {
   setSearch, setSelectedParam,
-  setCarouselImages, setResultsArray,
+  setCarouselImages,
   selectSearch, selectCarouselImages,
   selectApiKey, selectSelectedParam
 } from '../redux/slice';
@@ -55,29 +55,10 @@ export default function Home() {
     }
   }
 
-  // Funzione per gestire il click sul pulsante di ricerca
-  async function handleClick() {
-    try {
-      if (search.trim() !== '') {
-        const params = {
-          apiKey: apiKey,
-          diet: 'vegetarian',
-          number: 40,
-        };
-
-        params[selectedParam] = search; // Aggiunge il parametro di ricerca ai parametri della richiesta API
-
-        const response = await axios.get(
-          'https://api.spoonacular.com/recipes/complexSearch',
-          { params: params }
-        );
-
-        const results = response.data.results;
-        dispatch(setResultsArray(results)); // Aggiorna lo store Redux con i risultati della ricerca
-        navigate(`/results/${encodeURIComponent(search)}`); // Naviga alla pagina dei risultati con il termine di ricerca nell'URL
-      }
-    } catch (error) {
-      console.error('Error fetching data:', error.message);
+  // Va alla pagina dei risultati, che esegue la ricerca
+  function handleClick() {
+    if (search.trim() !== '') {
+      navigate(`/results/${encodeURIComponent(search.trim())}`);
     }
   }
 

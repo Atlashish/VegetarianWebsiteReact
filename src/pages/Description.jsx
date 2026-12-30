@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { useParams } from 'react-router-dom';
 import { selectDescriptionResults, selectApiKey, setDescriptionResults } from '../redux/slice';
 import Navbar from '../components/Navbar';
 import axios from 'axios';
@@ -9,16 +10,18 @@ export default function Description() {
   const results = useSelector(selectDescriptionResults);
   const apiKey = useSelector(selectApiKey);
   const dispatch = useDispatch();
+  const { id } = useParams(); // ID del piatto preso dall'URL
+
   // Scorri verso l'alto quando la componente viene caricata
-  window.scrollTo(0, 0);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
 
   // Effetto collaterale per effettuare la richiesta HTTP e aggiornare lo stato Redux
   useEffect(() => {
     // Funzione asincrona per effettuare la richiesta
     async function fetchDescription() {
       try {
-        // Ottieni l'ID del piatto dalla URL
-        const id = decodeURIComponent(location.pathname.split('/description/')[1]);
         // Effettua la richiesta al server Spoonacular per ottenere le informazioni sul piatto
         const response = await axios.get(
           `https://api.spoonacular.com/recipes/${id}/information`,
@@ -32,14 +35,13 @@ export default function Description() {
         // Estrai i risultati dalla risposta e aggiorna lo stato Redux
         const results = response.data;
         dispatch(setDescriptionResults(results))
-        console.log(results)  // Logga i risultati a scopo di debug
       } catch (error) {
         console.error('Error fetching data:', error.message);  // Logga eventuali errori di richiesta
       }
     }
 
     fetchDescription();  // Chiama la funzione per effettuare la richiesta
-  }, [apiKey, dispatch]);  // Dipendenze per l'effetto collaterale
+  }, [apiKey, dispatch, id]);  // Dipendenze per l'effetto collaterale
 
   // Funzione per convertire una stringa HTML in un oggetto per React
   const convertHtmlString = (htmlString) => {
@@ -69,11 +71,11 @@ export default function Description() {
               </span>
               {/* Icone per indicare le caratteristiche del piatto */}
               {results.vegetarian && <img src="../vegetarian-icon.png" alt="vegetarian-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
-              {results.vegan && <img src="../vegan-icon.png" alt="vegetarian-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
-              {results.veryHealthy && <img src="../heart-care-icon.png" alt="vegetarian-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
-              {results.sustainable && <img src="../environment-icon.png" alt="vegetarian-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
-              {results.glutenFree && <img src="../gluten-free-icon.png" alt="vegetarian-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
-              {results.dairyFree && <img src="../dairy-free-product-icon.png" alt="vegetarian-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
+              {results.vegan && <img src="../vegan-icon.png" alt="vegan-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
+              {results.veryHealthy && <img src="../heart-care-icon.png" alt="heart-care-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
+              {results.sustainable && <img src="../environment-icon.png" alt="environment-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
+              {results.glutenFree && <img src="../gluten-free-icon.png" alt="gluten-free-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
+              {results.dairyFree && <img src="../dairy-free-product-icon.png" alt="dairy-free-product-icon" style={{ width: '1.7rem', marginLeft: '0.5rem' }} />}
             </h1>
             <br />
             {/* Riassunto del piatto in formato HTML */}
